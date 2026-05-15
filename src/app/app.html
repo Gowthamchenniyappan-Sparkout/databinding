@@ -1,23 +1,38 @@
-<h1>{{ studentName }}</h1>
-<p>{{ college }}</p>
-<p>Age: {{ age }}</p>
-<h2>{{ time }}</h2>
-<h1>{{ product }}</h1>
-<p>Price: {{ price }}</p>
-<button [disabled]="isDisabled">submit</button>
-<img [src]="imageurl" alt ="this is a image">
-<input [placeholder]="placeholder">
-<video [width]="video" controls>
-  <source src="path/to/video.mp4" type="video/mp4">
-</video>
-<h4>{{ count }}</h4>
-<button (click)="increase()">Increase</button>
-<button (click)="decrease()">decrease</button>
-<button (click)="showalert()">click me</button>
+<h1>Student Result Dashboard</h1>
 
-<div
-  (mouseenter)="show()"
-  style="width:20px;height:50px;background:black;margin:10px">
+<button (click)="showPassedOnly = !showPassedOnly">
+  {{ showPassedOnly ? 'Show All Students' : 'Show Only Passed' }}
+</button>
+
+<hr>
+
+<div *ngFor="let student of getFilteredStudents()">
+
+  <p *ngIf="student.marks >= 50; else failBlock">
+    {{ student.name }} - PASS
+  </p>
+
+  <ng-template #failBlock>
+    <p>{{ student.name }} - FAIL</p>
+  </ng-template>
+
+  <p [ngClass]="student.marks >= 50 ? 'pass' : 'fail'">
+    Marks: {{ student.marks }}
+  </p>
+
+  <p [ngStyle]="{
+    'font-size': student.marks >= 80 ? '22px' :
+                 student.marks >= 50 ? '18px' : '14px'
+  }">
+    Styled Marks Display
+  </p>
+
+  <div [ngSwitch]="getGrade(student.marks)">
+    <p *ngSwitchCase="'A'">Grade: A (Excellent)</p>
+    <p *ngSwitchCase="'B'">Grade: B (Good)</p>
+    <p *ngSwitchCase="'C'">Grade: C (Average)</p>
+    <p *ngSwitchDefault>Grade: F (Fail)</p>
+  </div>
+
+  <hr>
 </div>
-
-<p>{{ message }}</p>

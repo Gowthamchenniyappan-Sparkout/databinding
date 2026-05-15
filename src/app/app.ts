@@ -1,51 +1,46 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { title } from 'node:process';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
+    showPassedOnly = false;
 
-studentName = 'Gowtham';
-college = 'Dr.NGP Institute of Technology';
-age = 20;
+  students = [
+    { name: 'Gowtham', marks: 85 },
+    { name: 'Arun', marks: 40 },
+    { name: 'Kumar', marks: 70 },
+    { name: 'Ravi', marks: 55 }
+  ];
 
-time = new Date();
+  getFilteredStudents() {
+    return this.showPassedOnly
+      ? this.students.filter(s => s.marks >= 50)
+      : this.students;
+  }
 
-product = 'Laptop';
-price = 55000;
+  getGrade(marks: number): string {
+    if (marks >= 80) return 'A';
+    else if (marks >= 60) return 'B';
+    else if (marks >= 50) return 'C';
+    else return 'F';
+  }
 
-//property binding
+  title = 'Top 5 Movies'
+  movie:Movies[] = [
+    {title:'thuppakki', director:'murugados', }
+  ]
 
-isDisabled = true;
-
-imageurl = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqjc1RUo3tYD85Sa27WpbQ2z5FH_dCUXpkuw&s';
-
-placeholder = 'Enter your name';
-
-video = 500;
-
-count = 0;
-
-increase() {
-  this.count++;
-}
-
-decrease(){
-  this.count--;
-}
-
-showalert(){
-  alert('hello buddy')
-}
-
-message = '';
-
-show() {
-  this.message = 'Mouse Entered';
-}
+class Movies {
+    title!:string;
+    director!:string;
+  }
 
 }
+
